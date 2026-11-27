@@ -12,6 +12,70 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Create project files
+        run: |
+          mkdir -p Sources
+          cat > project.yml <<'EOF'
+          name: HotspotKeeper
+          options:
+            deploymentTarget:
+              iOS: "15.0"
+          targets:
+            HotspotKeeper:
+              type: application
+              platform: iOS
+              sources:
+                - Sources
+              info:
+                path: Info.plist
+                properties:
+                  CFBundleDisplayName: Hotspot Keeper
+                  UILaunchScreen: {}
+                  UISupportedInterfaceOrientations:
+                    - UIInterfaceOrientationPortrait
+              settings:
+                base:
+                  PRODUCT_BUNDLE_IDENTIFIER: com.hkeeper.app7391
+                  MARKETING_VERSION: "1.0"
+                  CURRENT_PROJECT_VERSION: "1"
+                  SWIFT_VERSION: "5.0"
+                  TARGETED_DEVICE_FAMILY: "1"
+          EOF
+          cat > Sources/HotspotKeeperApp.swift <<'EOF'
+          import SwiftUI
+
+          @main
+          struct HotspotKeeperApp: App {
+              var body: some Scene {
+                  WindowGroup {
+                      ContentView()
+                  }
+              }
+          }
+          EOF
+          cat > Sources/ContentView.swift <<'EOF'
+          import SwiftUI
+
+          struct ContentView: View {
+              @State private var count = 0
+
+              var body: some View {
+                  VStack(spacing: 20) {
+                      Text("Hotspot Keeper")
+                          .font(.largeTitle)
+                          .bold()
+                      Text("Test sürümü çalışıyor ✅")
+                      Button("Dokun: \(count)") {
+                          count += 1
+                      }
+                      .buttonStyle(.borderedProminent)
+                  }
+                  .padding()
+              }
+          }
+          EOF
+          ls -R Sources project.yml
+
       - name: Install XcodeGen
         run: brew install xcodegen
 
